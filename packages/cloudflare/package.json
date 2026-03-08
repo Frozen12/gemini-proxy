@@ -1,0 +1,42 @@
+{
+    "name": "@lehuygiang28/gemini-proxy-cloudflare",
+    "version": "0.0.1-beta.0.0.1",
+    "type": "module",
+    "description": "Cloudflare Workers proxy for Gemini Proxy service",
+    "scripts": {
+        "build": "tsdown",
+        "deploy": "wrangler deploy",
+        "dev": "wrangler dev",
+        "start": "wrangler dev",
+        "test": "vitest",
+        "cf-typegen": "wrangler types",
+        "prepublishOnly": "pnpm build"
+    },
+    "license": "MIT",
+    "main": "dist/index.js",
+    "module": "dist/index.js",
+    "exports": {
+        ".": {
+            "workerd": "./dist/index.js",
+            "browser": "./dist/index.js",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist",
+        "README.md"
+    ],
+    "peerDependencies": {
+        "hono": ">=4.0.0"
+    },
+    "devDependencies": {
+        "@cloudflare/vitest-pool-workers": "^0.8.19",
+        "tsdown": "^0.17.0",
+        "typescript": "^5.5.2",
+        "vitest": "~3.2.0",
+        "wrangler": "^4.30.0"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
+}
